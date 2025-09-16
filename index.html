@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — Demo</title>
+  <style>
+    :root {
+      --purple: #6a0dad;
+      --light-purple: #cba0ff;
+      --white: #ffffff;
+      --bg: #f9f7ff;
+      --card-bg: #ffffff;
+      --text-dark: #2e0848;
+      --button-hover: #550a8a;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg);
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      color: var(--purple);
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: var(--text-dark);
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--light-purple);
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      background-color: var(--bg);
+      color: var(--text-dark);
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      outline: none;
+      border-color: var(--purple);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--purple);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: var(--button-hover);
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .hint {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--text-dark);
+      text-align: center;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Login</h1>
+    <form id="loginForm" onsubmit="return false;">
+      <label for="user">Username</label>
+      <input id="user" type="text" autocomplete="username" required placeholder="Enter username" />
+
+      <label for="pass">Password</label>
+      <input id="pass" type="password" autocomplete="current-password" required placeholder="Enter password" />
+
+      <button id="btn">Sign In</button>
+      <div id="err" class="error" style="display: none;"></div>
+    </form>
+  </div>
+
+  <script>
+    const DEMO_USER = "admin";
+    const DEMO_PASS = "1234";
+
+    function showError(msg) {
+      const err = document.getElementById('err');
+      err.textContent = msg;
+      err.style.display = 'block';
+      setTimeout(() => { err.style.display = 'none'; }, 3000);
+    }
+
+    document.getElementById('btn').addEventListener('click', () => {
+      const u = document.getElementById('user').value.trim();
+      const p = document.getElementById('pass').value;
+
+      if (!u || !p) {
+        showError('Please fill both fields');
+        return;
+      }
+      if (u === DEMO_USER && p === DEMO_PASS) {
+        localStorage.setItem('logged_in', '1');
+        localStorage.setItem('username', u);
+        window.location.href = 'main.html';
+      } else {
+        showError('Invalid username or password');
+      }
+    });
+
+    // if already logged in, go to main
+    if (localStorage.getItem('logged_in') === '1') {
+      window.location.href = 'main.html';
+    }
+  </script>
+</body>
+</html>

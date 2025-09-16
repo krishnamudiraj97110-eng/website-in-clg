@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Main — Protected</title>
+  <style>
+    :root {
+      --purple: #6a0dad;
+      --light-purple: #cba0ff;
+      --white: #ffffff;
+      --bg: #f9f7ff;
+      --card-bg: #ffffff;
+      --text-dark: #2e0848;
+      --button-hover: #550a8a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text-dark);
+    }
+
+    header {
+      background-color: var(--purple);
+      color: var(--white);
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h2 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background-color: var(--card-bg);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .welcome {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .logout-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 16px;
+      background-color: var(--purple);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background-color: var(--button-hover);
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Main Site</h2>
+  </header>
+  <div class="container">
+    <p class="welcome">Welcome, <span id="userDisplay"></span>! You are on the protected main page.</p>
+    <button class="logout-btn" id="logoutBtn">Logout</button>
+  </div>
+
+  <script>
+    if (localStorage.getItem('logged_in') !== '1') {
+      window.location.href = 'index.html';
+    } else {
+      const u = localStorage.getItem('username') || 'User';
+      document.getElementById('userDisplay').textContent = u;
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('logged_in');
+      localStorage.removeItem('username');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
